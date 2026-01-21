@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Compilor</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <div class="logo-icon">
+            <i class="fas fa-code"></i>
+        </div>
+        <div class="logo-text">
+            <h1>JavaScript Compilor</h1>
+            <p>V8 Optimized • Mobile Friendly</p>
+        </div>
+    </div>
+    
+    <div class="header-actions">
+        <button class="header-btn" onclick="showExamples()">
+            <i class="fas fa-code"></i>
+            <span>Examples</span>
+        </button>
+        <button class="header-btn" onclick="toggleAutoRun()">
+            <i class="fas fa-bolt" id="auto-run-icon"></i>
+            <span id="auto-run-text">Auto Run: Off</span>
+        </button>
+    </div>
+</header>
+
+<div class="main-container">
+    <section class="editor-section">
+        <div class="section-header">
+            <div class="section-title">
+                <i class="fas fa-file-code"></i>
+                <span>JavaScript Editor</span>
+            </div>
+            <div class="editor-actions">
+                <button class="editor-btn" onclick="clearEditor()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Clear</span>
+                </button>
+                <button class="editor-btn run" onclick="runCode()">
+                    <i class="fas fa-play"></i>
+                    <span>Run Code</span>
+                    <span class="mobile-run-indicator">(Show Output)</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="editor-container">
+            <textarea id="code-editor" placeholder="// আপনার JavaScript কোড এখানে লিখুন...&#10;// Write your JavaScript code here..."></textarea>
+        </div>
+        
+        <div class="status-bar">
+            <div class="status-item">
+                <i class="fas fa-circle" style="color: var(--success-color); font-size: 8px;"></i>
+                <span>JavaScript (ES6+)</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-memory"></i>
+                <span>V8 Engine</span>
+            </div>
+            <div class="status-item" id="line-count">
+                <i class="fas fa-lines"></i>
+                <span>Lines: 0</span>
+            </div>
+        </div>
+    </section>
+    
+    <section class="terminal-section" id="terminal">
+        <div class="terminal-header">
+            <div class="terminal-title">
+                <i class="fas fa-terminal"></i>
+                <span>Output Preview</span>
+            </div>
+            <div class="terminal-actions">
+                <button class="terminal-btn clear" onclick="clearTerminal()">
+                    <i class="fas fa-broom"></i>
+                    <span>Clear</span>
+                </button>
+                <button class="terminal-btn close-terminal" onclick="closeTerminal()">
+                    <i class="fas fa-times"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+        <div class="terminal-content" id="output">
+            <div class="empty-terminal" id="empty-terminal">
+                <i class="fas fa-code"></i>
+                <p>Output will appear here when you run your code</p>
+                <small>কোড রান করলে আউটপুট এখানে দেখা যাবে</small>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/display/placeholder.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
